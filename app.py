@@ -10,6 +10,7 @@ from backend_client import BackendClient, BackendError, empty_state
 from screening import BY_KEY, GROUPS, MANIFEST, MESSAGES, SCHEMA, validate_form
 from session_state import apply_chat_result, apply_screening_result, initialize, start_new, start_update
 from ui_assets import MOUNTAINS, STYLE
+from pdf_export import make_pdf
 
 
 APP_NAME = "筑梦健康毕节"
@@ -57,7 +58,7 @@ with st.sidebar:
     st.caption("本页暂存本次填写内容，提交后由健康服务处理。刷新或关闭后，本页内容可能丢失；需要留存时请下载报告。")
 
 mountains_data = base64.b64encode(MOUNTAINS.encode()).decode("ascii")
-st.markdown('<div class="bj-topline"><span>毕节社区 · 健康相伴</span><span>12项问卷 · 报告 · 健康问答</span></div><section class="bj-hero"><div class="bj-hero-copy"><div class="bj-eyebrow">山间相伴 · 健康同行</div><h1>筑梦健康毕节</h1><p>填写12项健康信息，<br>了解本次研究性筛查结果。</p></div>' + f'<img class="bj-hero-art" src="data:image/svg+xml;base64,{mountains_data}" alt="" aria-hidden="true"></section>', unsafe_allow_html=True)
+st.markdown('<div class="bj-topline"><span>毕节社区 · 健康相伴</span></div><section class="bj-hero"><div class="bj-hero-copy"><div class="bj-eyebrow">山间相伴 · 健康同行</div><h1>筑梦健康毕节</h1><p>填写健康信息<br>了解本次研究性筛查结果。</p></div>' + f'<img class="bj-hero-art" src="data:image/svg+xml;base64,{mountains_data}" alt="" aria-hidden="true"></section>', unsafe_allow_html=True)
 
 if configured and not state["backend_checked"]:
     with st.spinner("正在连接健康服务…"):
@@ -92,13 +93,13 @@ def show_notice(status, message):
 
 
 if state["view"] == "填写筛查表":
-    st.markdown('<div class="bj-page-title">' + SCHEMA["title"] + '</div>', unsafe_allow_html=True)
+    st.markdown('<div class="bj-page-title">' + SCHEMA["title"].removesuffix("（研究验证）") + '</div>', unsafe_allow_html=True)
     st.markdown('<div class="bj-service-note">共12项，请按本次情况填写；示例没有预填。未知病史请先核实，不要代选“否”。</div>', unsafe_allow_html=True)
     show_notice(state["last_status"], state["last_notice"])
     if state["workflow_state"]["screening_completed"]:
         st.info("本次已生成报告。若测量信息有变化，请点击「修改本次资料」后重新筛查。")
     else:
-        st.caption("本问卷用于当前患病状态识别的研究验证，不能用于诊断或预测未来发病。胸痛史题询问既往情况。")
+        st.caption("本问卷用于当前心脑血管疾病患病风险识别，不能用于诊断或预测未来发病。")
         values = {}
         with st.form("screening_form", clear_on_submit=False, enter_to_submit=False):
             for group_index, (group_name, keys) in enumerate(GROUPS, 1):
@@ -132,7 +133,7 @@ if state["view"] == "填写筛查表":
                 show_notice(state["last_status"], state["last_notice"])
             else:
                 try:
-                    with st.spinner("正在计算GNB结果、检索依据并生成及复核报告，请稍候…"):
+                    with st.spinner("正在计算心脑血管疾病患病风险结果、检索依据并生成报告，请稍候…"):
                         result = client.call(state["user_id"], "screening", query="提交本次12项心脑血管疾病研究性筛查信息", form=checked["raw"])
                 except BackendError as error:
                     state["blocked"] = error.end_session
@@ -150,8 +151,7 @@ elif state["view"] == "筛查报告":
     if state["workflow_state"]["screening_completed"] and state["report"]:
         st.markdown(state["report"])
         timestamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y%m%d-%H%M%S")
-        st.download_button("下载本次报告", data="# 筑梦健康毕节\n\n" + state["report"], file_name=f"筑梦健康毕节-筛查报告-{timestamp}.md", mime="text/markdown", use_container_width=True)
-        st.caption("报告由原GNB12工作流生成并复核，仅供研究验证与健康管理参考，不能替代医生诊疗。")
+        st.download_button("下载本次报告", data=make_pdf("# 筑梦健康毕节\n\n" + state["report"], title="筑梦健康毕节-筛查报告"), file_name=f"筑梦健康毕节-筛查报告-{timestamp}.pdf", mime="application/pdf", use_container_width=True)
     else:
         st.info("当前尚无有效报告，请先完成筛查。")
         show_notice(state["last_status"], state["last_notice"])
@@ -188,7 +188,7 @@ else:
                 show_notice(result.status, result.message)
     if state["messages"]:
         conversation = "# 筑梦健康毕节 · 对话记录\n\n" + "\n\n".join("## " + ("我" if m["role"] == "user" else "健康助手") + "\n\n" + m["content"] for m in state["messages"])
-        st.download_button("下载对话记录", data=conversation, file_name="筑梦健康毕节-对话记录.md", mime="text/markdown")
+        st.download_button("下载对话记录", data=make_pdf(conversation, title="筑梦健康毕节-对话记录"), file_name="筑梦健康毕节-对话记录.pdf", mime="application/pdf")
     if state["blocked"]:
         st.warning("本次会话已结束，请点击「开始新的筛查」。")
 
