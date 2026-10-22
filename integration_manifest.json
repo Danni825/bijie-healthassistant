@@ -1,0 +1,28 @@
+{
+  "schema_sha256": "75564dc9e8c45eecb67a7df39cac8c1c39f87db51bfe2a133c77d7d0042c122a",
+  "model_sha256": "25ecac273d30716c07af0489961910db2390a8c4eb5c009134b28cb1ff6c372e",
+  "model_version": "bijie_cvd_12inputs_20261018",
+  "form_field_count": 12,
+  "features": [
+    "12项原字段与原编码",
+    "原12项数据质量检查",
+    "原GNB输入适用性检查",
+    "内嵌原GNB参数计算及校准阈值",
+    "原模型结果整理",
+    "原事实与四路检索问题",
+    "原知识路由API（8项输入）",
+    "西医主/辅知识检索",
+    "中医主/辅知识检索",
+    "建议适用条件与安全状态",
+    "原报告生成提示词",
+    "原报告安全复核提示词",
+    "浏览器会话内筛查状态保存",
+    "筛查后四路检索与健康问答",
+    "UPDATE_INFO修改资料",
+    "NORMAL_CHAT及默认问答分支",
+    "完整报告及对话下载",
+    "SSE完整结果校验与脱敏错误诊断"
+  ],
+  "workflow_name": "Community_CMMAgent_Streamlit_GNB12_V1",
+  "package_revision": "gnb12-sse-v1"
+}

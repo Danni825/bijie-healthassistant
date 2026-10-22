@@ -1,0 +1,218 @@
+{
+  "title": "心脑血管疾病12项筛查信息（研究验证）",
+  "fields": [
+    {
+      "key": "age",
+      "type": "text",
+      "label": "年龄（岁）",
+      "placeholder": "请输入整数，40至110岁，例如：65",
+      "required": true
+    },
+    {
+      "key": "gender",
+      "type": "single_choice",
+      "label": "性别",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "男",
+          "value": "1"
+        },
+        {
+          "label": "女",
+          "value": "2"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "height",
+      "type": "text",
+      "label": "身高（cm）",
+      "placeholder": "请输入100至230之间的数值，例如：165",
+      "required": true
+    },
+    {
+      "key": "weight",
+      "type": "text",
+      "label": "体重（kg）",
+      "placeholder": "请输入25至250之间的数值，例如：65",
+      "required": true
+    },
+    {
+      "key": "smoking",
+      "type": "single_choice",
+      "label": "吸烟情况",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "目前吸烟",
+          "value": "1"
+        },
+        {
+          "label": "从不吸烟",
+          "value": "2"
+        },
+        {
+          "label": "已戒烟",
+          "value": "3"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "diabetes",
+      "type": "single_choice",
+      "label": "是否有糖尿病或血糖升高的情况？",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "否",
+          "value": "0"
+        },
+        {
+          "label": "是",
+          "value": "1"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "htn",
+      "type": "single_choice",
+      "label": "是否有高血压病史？",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "否",
+          "value": "0"
+        },
+        {
+          "label": "是",
+          "value": "1"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "hld",
+      "type": "single_choice",
+      "label": "是否有血脂异常病史？",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "否",
+          "value": "0"
+        },
+        {
+          "label": "是",
+          "value": "1"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "drinking",
+      "type": "single_choice",
+      "label": "饮酒情况",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "目前饮酒",
+          "value": "1"
+        },
+        {
+          "label": "从不饮酒",
+          "value": "2"
+        },
+        {
+          "label": "已戒酒",
+          "value": "3"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "exercise",
+      "type": "single_choice",
+      "label": "是否定期锻炼？",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "否",
+          "value": "0"
+        },
+        {
+          "label": "是",
+          "value": "1"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "sleep",
+      "type": "single_choice",
+      "label": "通常每天的睡眠时长",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "不足6小时",
+          "value": "1"
+        },
+        {
+          "label": "6至8小时",
+          "value": "2"
+        },
+        {
+          "label": "超过8小时",
+          "value": "3"
+        }
+      ],
+      "required": true
+    },
+    {
+      "key": "chestpain",
+      "type": "single_choice",
+      "label": "既往是否有过胸痛？",
+      "options": [
+        {
+          "label": "请选择",
+          "value": ""
+        },
+        {
+          "label": "否",
+          "value": "0"
+        },
+        {
+          "label": "是",
+          "value": "1"
+        }
+      ],
+      "required": true
+    }
+  ]
+}
