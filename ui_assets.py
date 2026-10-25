@@ -100,7 +100,7 @@ button[data-testid="stExpandSidebarButton"]::after { content: "展开功能菜�
   [data-testid="stForm"] { padding: 14px; }
 }
 
-.block-container { max-width: 1200px; padding: 2.4rem 2.1rem 2rem; }
+.block-container { max-width: 1200px; padding: 5rem 2.1rem 2rem; }
 [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1.75rem; }
 [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
 [data-testid="stCaptionContainer"] p, [data-testid="stMarkdownContainer"] li,
@@ -118,7 +118,7 @@ button[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButt
 button[data-testid="stExpandSidebarButton"]:hover, [data-testid="stSidebarCollapseButton"] button:hover { background: #fbf3f7; }
 [data-testid="stBottomBlockContainer"] { max-width: 1200px; padding-left: 2.1rem; padding-right: 2.1rem; }
 @media(max-width:760px) {
-  .block-container { padding: 1.5rem 1rem 1rem; }
+  .block-container { padding: 5rem 1rem 1rem; }
   [data-testid="stBottomBlockContainer"] { padding-left: 1rem; padding-right: 1rem; }
   .bj-page-title { font-size: 22px; }
   [data-testid="stForm"] h3 { font-size: 19px; }
@@ -126,5 +126,13 @@ button[data-testid="stExpandSidebarButton"]:hover, [data-testid="stSidebarCollap
 @media print {
   button[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] { display: none !important; }
 }
+
+
+/* 顶部工具栏为固定定位：正文预留空间，避免第一行汉字被遮住。 */
+.bj-topline, .bj-topline span { line-height: 1.7; overflow: visible; }
+
+/* 首页标题仅作展示；隐藏 Streamlit 自动添加的标题定位链接。 */
+.bj-hero [data-testid="stHeaderActionElements"],
+.bj-hero a[href^="#"] { display: none !important; }
 
 </style>"""
