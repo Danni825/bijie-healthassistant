@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Create Chinese PDFs in memory; no model calls or resident data written to disk."""
 from html import escape
+from presentation import APP_NAME, display_text
 from io import BytesIO
 from pathlib import Path
 import re
@@ -44,7 +45,7 @@ def _inline(text):
     def link(match):
         label, url = match.groups()
         if url.lower().startswith(('https://', 'http://')):
-            return keep('<link href="' + escape(url.replace('&amp;', '&'), quote=True) + '" color="#245b48">' + label + '</link>')
+            return keep('<link href="' + escape(url.replace('&amp;', '&'), quote=True) + '" color="#000000">' + label + '</link>')
         return keep(label + ' (' + url + ')')
 
     text = re.sub(r'!?\[([^\]]*)\]\(([^\s)]+)\)', link, text)
@@ -57,20 +58,20 @@ def _inline(text):
 
 def _styles():
     body = ParagraphStyle('body', fontName=REGULAR, fontSize=11.5, leading=18.5,
-                          textColor=colors.HexColor('#202823'), wordWrap='CJK',
+                          textColor=colors.HexColor('#000000'), wordWrap='CJK',
                           alignment=TA_LEFT, spaceAfter=6, splitLongWords=True)
     return {
         'body': body,
         'h1': ParagraphStyle('h1', parent=body, fontName=BOLD, fontSize=18, leading=25,
-                             textColor=colors.HexColor('#285A4C'), spaceBefore=8, spaceAfter=11, keepWithNext=True),
+                             textColor=colors.HexColor('#000000'), spaceBefore=8, spaceAfter=11, keepWithNext=True),
         'h2': ParagraphStyle('h2', parent=body, fontName=BOLD, fontSize=14, leading=21,
                              spaceBefore=10, spaceAfter=7, keepWithNext=True),
         'h3': ParagraphStyle('h3', parent=body, fontName=BOLD, fontSize=12, leading=19,
                              spaceBefore=7, spaceAfter=5, keepWithNext=True),
         'cell': ParagraphStyle('cell', parent=body, fontSize=10.5, leading=16, spaceAfter=0),
         'code': ParagraphStyle('code', parent=body, fontSize=10, leading=15, spaceAfter=3,
-                              backColor=colors.HexColor('#f4f6f4')),
-        'quote': ParagraphStyle('quote', parent=body, leftIndent=12, textColor=colors.HexColor('#4d5b52')),
+                              backColor=colors.HexColor('#f8f9fa')),
+        'quote': ParagraphStyle('quote', parent=body, leftIndent=12, textColor=colors.HexColor('#000000')),
     }
 
 
@@ -99,8 +100,8 @@ def _table(lines, styles):
                       hAlign='LEFT', splitByRow=1, splitInRow=1)
     table.setStyle(TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#eef3ed')),
-        ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#cbd5ca')),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#f8f9fa')),
+        ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#e3e5e8')),
         ('LEFTPADDING', (0, 0), (-1, -1), 7), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
         ('TOPPADDING', (0, 0), (-1, -1), 6), ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
     ]))
@@ -154,7 +155,7 @@ def _story(content):
             continue
         elif re.fullmatch(r'([-*_])(?:\s*\1){2,}', line):
             flush()
-            story.append(HRFlowable(width='100%', thickness=0.5, color=colors.HexColor('#cbd5ca'), spaceBefore=5, spaceAfter=8))
+            story.append(HRFlowable(width='100%', thickness=0.5, color=colors.HexColor('#e3e5e8'), spaceBefore=5, spaceAfter=8))
         elif re.match(r'^#{1,6}\s+', line):
             flush()
             match = re.match(r'^(#{1,6})\s+(.+?)\s*#*$', line)
@@ -181,8 +182,8 @@ def _story(content):
 def _footer(canvas, doc):
     canvas.saveState()
     canvas.setFont(REGULAR, 9)
-    canvas.setFillColor(colors.HexColor('#657268'))
-    canvas.drawString(18 * mm, 12 * mm, '筑梦健康毕节')
+    canvas.setFillColor(colors.HexColor('#000000'))
+    canvas.drawString(18 * mm, 12 * mm, APP_NAME)
     canvas.drawRightString(A4[0] - 18 * mm, 12 * mm, '第 {} 页'.format(doc.page))
     canvas.restoreState()
 
@@ -191,12 +192,13 @@ def make_pdf(content, *, title):
     """Return a complete PDF. Chinese fonts are embedded for phone/offline viewing."""
     if not isinstance(content, str) or not isinstance(title, str):
         raise TypeError('PDF content and title must be text')
+    content, title = display_text(content), display_text(title)
     # ReportLab font subsetting has shared registries. Serialize only PDF builds.
     with PDF_LOCK:
         _fonts()
         buffer = BytesIO()
         doc = SimpleDocTemplate(buffer, pagesize=A4, rightMargin=18 * mm, leftMargin=18 * mm,
                                 topMargin=17 * mm, bottomMargin=21 * mm, title=title,
-                                author='筑梦健康毕节', pageCompression=1, allowSplitting=1)
+                                author=APP_NAME, pageCompression=1, allowSplitting=1)
         doc.build(_story(content), onFirstPage=_footer, onLaterPages=_footer)
         return buffer.getvalue()

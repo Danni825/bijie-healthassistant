@@ -1,2 +1,130 @@
-STYLE = '\n    <style>\n      :root { --bj-forest: #285A4C; --bj-ink: #223E34; --bj-muted: #596E63; }\n      html, body, [class*="st-"], button, input, textarea {\n        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;\n      }\n      [data-testid="stAppViewContainer"] { background: #F6F8F3; }\n      [data-testid="stHeader"] { background: rgba(246,248,243,.95); }\n      .block-container { max-width: 1020px; padding: 2.4rem 2.1rem 2rem; }\n      [data-testid="stSidebar"] {\n        background: #EDF2E9; border-right: 1px solid #DCE5D9;\n      }\n      [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1.75rem; }\n      .bj-brand { padding: 0 0 23px; }\n      .bj-brand-symbol {\n        display: flex; align-items: center; justify-content: center;\n        width: 51px; height: 51px; margin-bottom: 14px;\n        border: 1px solid #D1DFCE; border-radius: 17px; background: #F8FBF6; font-size: 26px;\n      }\n      .bj-brand-title { color: var(--bj-forest); font-size: 25px; font-weight: 700; letter-spacing: .04em; }\n      .bj-brand-meta { margin-top: 7px; color: var(--bj-muted); font-size: 14px; }\n      .bj-side-note { margin: 21px 0 5px; padding: 18px 15px; border-radius: 15px; background: #E2EBDD; }\n      .bj-side-note strong { font-size: 16px; color: var(--bj-ink); }\n      .bj-side-note p { font-size: 14px; line-height: 1.9; color: #4D6656; margin: 8px 0 0; }\n      .bj-side-label { font-size: 12px; color: #62745E; letter-spacing: .12em; margin: 21px 0 6px; }\n      .bj-side-copy { font-size: 14px; line-height: 1.9; color: #546951; }\n      .bj-topline {\n        display: flex; justify-content: space-between; align-items: center; gap: 8px;\n        font-size: 13px; color: #526C5D; margin: 0 0 18px;\n      }\n      .bj-topline span:last-child { color: #75816F; font-size: 12px; }\n      .bj-hero {\n        position: relative; overflow: hidden; min-height: 228px; padding: 32px;\n        background: linear-gradient(110deg, #FFFFFF 0%, #F0F5EB 100%);\n        border: 1px solid #DCE6D7; border-radius: 24px; margin-bottom: 27px;\n      }\n      .bj-hero-copy { position: relative; z-index: 1; max-width: 64%; }\n      .bj-eyebrow { margin-bottom: 14px; font-size: 12px; color: #56784F; letter-spacing: .12em; }\n      .bj-hero h1 {\n        color: #244D3E; font-size: clamp(30px, 3.5vw, 41px); line-height: 1.35;\n        font-weight: 750; letter-spacing: .01em; margin: 0 0 13px; padding: 0;\n      }\n      .bj-hero p { color: #536B59; font-size: 16px; line-height: 1.9; margin: 0; max-width: 370px; }\n      .bj-hero-art { position: absolute; bottom: 0; right: 0; width: 43%; height: 100%; object-fit: cover; }\n      .bj-section-title { color: var(--bj-ink); font-size: 21px; font-weight: 700; margin: 0 0 5px; }\n      .bj-section-subtitle { color: #637362; font-size: 14px; line-height: 1.8; margin: 0 0 17px; }\n      .st-key-topics { margin-bottom: 21px; }\n      [class*="st-key-topic_card_"] {\n        background: #FFFFFF; border-color: #DCE5D8 !important; border-radius: 18px !important;\n        padding: 8px 4px 9px;\n      }\n      [class*="st-key-topic_card_"] .stButton button {\n        border: 0; background: transparent; justify-content: flex-start; min-height: 46px;\n        padding: 9px 10px; color: #285A4C; border-radius: 10px;\n      }\n      [class*="st-key-topic_card_"] .stButton button p { font-size: 17px; font-weight: 650; }\n      [class*="st-key-topic_card_"] .stButton button:hover { background: #EEF4E9; color: #204B3D; }\n      [class*="st-key-topic_card_"] [data-testid="stCaptionContainer"] {\n        padding-left: 11px; margin-top: -6px; color: #697969;\n      }\n      [class*="st-key-topic_card_"] [data-testid="stCaptionContainer"] p { font-size: 13px; }\n      .st-key-new_conversation button {\n        min-height: 46px; color: white; background: #32634F; border-color: #32634F; border-radius: 12px;\n      }\n      .st-key-new_conversation button:hover { color: white; background: #254F3E; border-color: #254F3E; }\n      button:focus-visible { outline: 3px solid #8DAD77 !important; outline-offset: 3px; }\n      [data-testid="stChatMessage"] {\n        background: #FFFFFF; border: 1px solid #E0E7DB; border-radius: 18px; padding: 19px 18px;\n      }\n      [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p {\n        font-size: 16px; line-height: 1.9; color: #293F34;\n      }\n      [data-testid="stChatInput"] { border-radius: 17px; border-color: #A9BE9E; background: #FFFFFF; }\n      [data-testid="stChatInput"] textarea { font-size: 16px; line-height: 1.7; }\n      [data-testid="stBottomBlockContainer"] { max-width: 1020px; padding-left: 2.1rem; padding-right: 2.1rem; }\n      .bj-health-note { color: #66725E; font-size: 12px; line-height: 1.8; margin: 10px 0 15px; }\n      .bj-footer { color: #788371; font-size: 12px; text-align: center; margin: 24px 0 8px; }\n      @media (max-width: 700px) {\n        .block-container { padding: 1.5rem 1rem 1rem; }\n        .bj-topline { margin-bottom: 13px; }\n        .bj-topline span:last-child { display: none; }\n        .bj-hero { min-height: 248px; padding: 25px 22px; margin-bottom: 23px; border-radius: 21px; }\n        .bj-hero-copy { max-width: 100%; }\n        .bj-hero h1 { font-size: 31px; }\n        .bj-hero p { max-width: 260px; font-size: 15px; }\n        .bj-hero-art { width: 60%; height: 54%; opacity: .28; }\n        .bj-eyebrow { font-size: 11px; }\n        .bj-section-title { font-size: 20px; }\n        [data-testid="stChatMessage"] { padding: 15px 12px; }\n        [data-testid="stBottomBlockContainer"] { padding-left: 1rem; padding-right: 1rem; }\n      }\n\n      /* Keep the native sidebar toggle; show Chinese without an icon font. */\n      button[data-testid="stExpandSidebarButton"],\n      [data-testid="stSidebarCollapseButton"] button {\n        display: inline-flex !important;\n        align-items: center;\n        justify-content: center;\n        width: auto !important;\n        height: auto !important;\n        min-height: 44px;\n        padding: 8px 12px !important;\n        border: 1px solid #DCE5D9;\n        border-radius: 8px;\n        background: #EDF2E9;\n        color: #285A4C;\n        white-space: nowrap;\n        cursor: pointer;\n      }\n      button[data-testid="stExpandSidebarButton"] > *,\n      [data-testid="stSidebarCollapseButton"] button > * {\n        display: none !important;\n      }\n      button[data-testid="stExpandSidebarButton"]::after,\n      [data-testid="stSidebarCollapseButton"] button::after {\n        display: block;\n        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;\n        font-size: 15px;\n        font-weight: 600;\n        line-height: 1.4;\n      }\n      button[data-testid="stExpandSidebarButton"]::after {\n        content: "展开功能菜单";\n      }\n      [data-testid="stSidebarCollapseButton"] button::after {\n        content: "收起功能菜单";\n      }\n      [data-testid="stSidebarCollapseButton"] {\n        visibility: visible !important;\n      }\n      button[data-testid="stExpandSidebarButton"]:hover,\n      [data-testid="stSidebarCollapseButton"] button:hover {\n        background: #E2EBDD;\n      }\n      @media print {\n        button[data-testid="stExpandSidebarButton"],\n        [data-testid="stSidebarCollapseButton"] {\n          display: none !important;\n        }\n      }\n    </style>\n    '
-MOUNTAINS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">\n<circle cx="288" cy="63" r="24" fill="#E7D8A6"/>\n<path d="M0 213 71 126Q80 115 90 127L139 177 196 90Q208 73 222 90L307 181 350 143 400 189V280H0Z" fill="#D9E3CC"/>\n<path d="M0 237 78 186Q90 177 104 189L152 229 237 137Q250 123 264 138L330 207 369 181 400 207V280H0Z" fill="#A5BE9E"/>\n<path d="M0 269 86 224Q104 216 124 225L190 256 270 207Q287 198 306 208L400 256V280H0Z" fill="#789D7B"/>\n<path d="M39 280Q167 237 233 255T400 267V280Z" fill="#3F725A"/>\n<path d="M226 280Q241 267 270 260T316 242" fill="none" stroke="#F4F3DD" stroke-width="3" opacity=".8"/>\n<path d="M337 238v-43m-13 27 13-16 13 16m-22-10 9-13 9 13" fill="none" stroke="#527755" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>\n</svg>'
+# -*- coding: utf-8 -*-
+"""页面样式和本地图片。原图保持原样；SVG 视窗仅隐藏下方的图片文字。"""
+import base64
+from pathlib import Path
+
+_IMAGE_DATA = base64.b64encode(Path(__file__).with_name("health-bijie-heart-brain.jpg").read_bytes()).decode("ascii")
+HERO_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 155 630 565">'
+            '<image width="1024" height="1024" href="data:image/jpeg;base64,' + _IMAGE_DATA + '"/>'
+            '</svg>')
+
+STYLE = """<style>
+/* 健康毕节：白底黑字，酒红色只用于边框、选中态与装饰。 */
+:root {
+  --bj-accent: #79063f;
+  --bj-accent-soft: #fbf3f7;
+  --bj-border: #e3e5e8;
+  --bj-text: #000000;
+}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stSidebar"],
+[data-testid="stHeader"] { background: #ffffff !important; }
+html, body, button, input, textarea, select, p, label {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] input,
+[data-testid="stAppViewContainer"] textarea,
+[data-testid="stAppViewContainer"] button,
+[data-testid="stAppViewContainer"] [role="combobox"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] button { color: var(--bj-text) !important; }
+input::placeholder, textarea::placeholder { color: #000000 !important; opacity: 1 !important; }
+[data-testid="stSidebar"] { border-right: 1px solid var(--bj-border); }
+
+.bj-brand { padding: 0 0 23px; }
+.bj-brand-title { color: #000000; font-size: 27px; font-weight: 700; }
+.bj-brand-meta { color: #000000; font-size: 14px; line-height: 1.8; margin-top: 8px; }
+.bj-side-note { background: #ffffff; color: #000000; border: 1px solid var(--bj-border);
+  border-left: 3px solid var(--bj-accent); border-radius: 14px; padding: 18px; margin: 22px 0 8px; }
+.bj-side-note strong { color: #000000; font-size: 16px; }
+.bj-side-note p { color: #000000; font-size: 14px; line-height: 1.9; margin: 8px 0 0; }
+.bj-topline, .bj-topline span { color: #000000 !important; font-size: 13px; margin-bottom: 18px; }
+.bj-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center; gap: 20px; min-height: 246px; padding: 28px 30px;
+  border: 1px solid #e4d9de; border-left: 5px solid var(--bj-accent);
+  border-radius: 20px; background: #ffffff; margin-bottom: 28px; overflow: hidden; }
+.bj-hero-copy { min-width: 0; }
+.bj-eyebrow { color: #000000; font-size: 13px; margin: 0 0 14px; }
+.bj-hero h1 { color: #000000 !important; font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 700; line-height: 1.35; padding: 0; margin: 0 0 15px; }
+.bj-hero p { color: #000000; font-size: 17px; line-height: 1.8; margin: 0; }
+.bj-hero-art { display: block; position: static; width: 100%; height: 205px; object-fit: contain; }
+.bj-page-title { color: #000000; font-size: 25px; font-weight: 700; line-height: 1.6;
+  border-left: 4px solid var(--bj-accent); padding-left: 14px; margin: 0 0 12px; }
+.bj-service-note, .bj-footer { color: #000000 !important; line-height: 1.8; }
+.bj-service-note { font-size: 14px; margin: 8px 0 20px; }
+.bj-footer { font-size: 12px; text-align: center; margin: 24px 0 8px; }
+[data-testid="stForm"] { background: #ffffff; border: 1px solid var(--bj-border);
+  border-radius: 16px; padding: 20px; }
+[data-testid="stForm"] h3 { color: #000000; font-size: 21px; }
+[data-testid="stForm"] label p { color: #000000; font-size: 16px; line-height: 1.7; }
+[data-testid="stTextInput"] input,
+[data-testid="stSelectbox"] [role="combobox"] { min-height: 46px; background: #f8f9fa; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+  background: var(--bj-accent-soft); border-left: 3px solid var(--bj-accent); border-radius: 0 7px 7px 0;
+}
+.st-key-new_screening button,
+[data-testid="stFormSubmitButton"] button,
+.stDownloadButton button { min-height: 46px; border: 1px solid var(--bj-accent);
+  border-radius: 10px; background: var(--bj-accent-soft); color: #000000 !important; }
+.st-key-new_screening button:hover,
+[data-testid="stFormSubmitButton"] button:hover,
+.stDownloadButton button:hover { border-color: var(--bj-accent); background: #f5e7ee; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #79063f66 !important; outline-offset: 2px;
+}
+[data-testid="stChatMessage"] { background: #ffffff; border: 1px solid var(--bj-border);
+  border-radius: 16px; padding: 18px; }
+[data-testid="stChatInput"] { background: #ffffff; border-color: #cdb4c1; border-radius: 14px; }
+button[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] button {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: auto !important; height: auto !important; min-height: 44px; padding: 8px 12px !important;
+  border: 1px solid #dbc6d0; border-radius: 8px; background: #ffffff; color: #000000 !important;
+}
+button[data-testid="stExpandSidebarButton"] > *,
+[data-testid="stSidebarCollapseButton"] button > * { display: none !important; }
+button[data-testid="stExpandSidebarButton"]::after,
+[data-testid="stSidebarCollapseButton"] button::after { color: #000000; font-size: 15px; font-weight: 600; line-height: 1.4; }
+button[data-testid="stExpandSidebarButton"]::after { content: "展开功能菜单"; }
+[data-testid="stSidebarCollapseButton"] button::after { content: "收起功能菜单"; }
+@media(max-width:760px) {
+  .bj-hero { grid-template-columns: 1fr; min-height: 0; gap: 14px; padding: 24px 22px; }
+  .bj-hero-art { width: 190px; height: 175px; margin-left: auto; opacity: 1; }
+  .bj-hero h1 { font-size: 32px; }
+  .bj-hero p { font-size: 16px; }
+  [data-testid="stForm"] { padding: 14px; }
+}
+
+.block-container { max-width: 1200px; padding: 2.4rem 2.1rem 2rem; }
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1.75rem; }
+[data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] a, [data-testid="stMarkdownContainer"] h4,
+[data-testid="stWidgetLabel"], [data-baseweb="select"] span,
+[data-baseweb="popover"], [data-baseweb="popover"] li { color: #000000 !important; }
+[data-testid="stCaptionContainer"] { opacity: 1 !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding: 9px 10px; margin: 0; border-left: 3px solid transparent; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label p { font-size: 16px; }
+.bj-form-heading { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
+.bj-step { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px;
+  border-radius: 9px; background: #fbf3f7; border: 1px solid #eee0e7; color: #000000; font-size: 16px; }
+[data-testid="stSidebarCollapseButton"] { visibility: visible !important; }
+button[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] button { white-space: nowrap; }
+button[data-testid="stExpandSidebarButton"]:hover, [data-testid="stSidebarCollapseButton"] button:hover { background: #fbf3f7; }
+[data-testid="stBottomBlockContainer"] { max-width: 1200px; padding-left: 2.1rem; padding-right: 2.1rem; }
+@media(max-width:760px) {
+  .block-container { padding: 1.5rem 1rem 1rem; }
+  [data-testid="stBottomBlockContainer"] { padding-left: 1rem; padding-right: 1rem; }
+  .bj-page-title { font-size: 22px; }
+  [data-testid="stForm"] h3 { font-size: 19px; }
+}
+@media print {
+  button[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] { display: none !important; }
+}
+
+</style>"""
