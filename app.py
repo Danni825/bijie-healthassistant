@@ -32,10 +32,9 @@ initialize(st.session_state)
 state = st.session_state
 if "pending_view" in state:
     state["view"] = state.pop("pending_view")
-app_id = setting("YUANQI_APP_ID")
-app_key = setting("YUANQI_APP_KEY")
-configured = bool(app_id and app_key and app_id != "PASTE_YOUR_WEB_AGENT_APP_ID_HERE" and app_key != "PASTE_YOUR_NEW_APPKEY_HERE")
-client = BackendClient(app_id, app_key)
+app_key = setting("ADP_APP_KEY")
+configured = bool(app_key and app_key != "YOUR_ADP_APP_KEY")
+client = BackendClient(app_key)
 
 with st.sidebar:
     st.markdown('<div class="bj-brand"><div class="bj-brand-title">健康毕节</div><div class="bj-brand-meta">社区居民的风险评估与健康管理助手</div></div>', unsafe_allow_html=True)
@@ -53,7 +52,7 @@ st.markdown('<div class="bj-topline"><span>毕节社区 · 健康相伴</span></
 if configured and not state["backend_checked"]:
     with st.spinner("正在连接健康服务…"):
         try:
-            client.capabilities(state["user_id"], MANIFEST["schema_sha256"], MANIFEST["model_sha256"])
+            client.capabilities(MANIFEST["schema_sha256"], MANIFEST["model_sha256"])
         except BackendError as error:
             state["backend_error"] = str(error)
             state["backend_ready"] = False
@@ -63,7 +62,7 @@ if configured and not state["backend_checked"]:
         state["backend_checked"] = True
 
 if not configured:
-    st.info("健康服务尚未配置，请由管理员完成连接配置。您可以先查看表单。")
+    st.info("健康服务尚未配置，请由管理员设置 ADP_APP_KEY。您可以先查看表单。")
 elif not state["backend_ready"]:
     st.warning(display_text(state["backend_error"]) or "健康服务暂未就绪，请联系管理员。")
     if st.button("重新连接", key="reconnect"):
